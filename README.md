@@ -2,6 +2,8 @@
 
 Varios códigos QR superpuestos en una sola imagen en color. Un QR normal guarda 1 bit por módulo (blanco o negro). QRPLUS usa el color para guardar varios a la vez y los separa al leer.
 
+**Página con la teoría y ejemplos (español e inglés): https://pemasem.github.io/QRPLUS/**
+
 ![Tres QR en uno](ejemplos/tres_capas.png)
 
 Esta imagen lleva tres QR: `https://github.com/pemasem/QRPLUS`, `Capa 2: hola` y `Capa 3: adiós`.
