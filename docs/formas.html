@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRPLUS por formas · QRPLUS with shapes</title>
+<meta name="description" content="Dos códigos QR en uno con formas: la capa del centro la lee cualquier móvil. Two QR codes in one using shapes: any phone reads the centre layer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="icon" href="img/qr_3.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<header class="barra">
+  <a class="marca" href="index.html">
+    <svg class="registro" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#000" stroke-width="1.5"/><path d="M11 0v22M0 11h22" stroke="#000" stroke-width="1.5"/></svg>
+    QRPLUS
+  </a>
+  <div class="barra-dcha">
+    <nav class="nav" aria-label="Modos / Modes">
+      <a href="colores.html"><span lang="es">Colores</span><span lang="en">Colour</span></a>
+      <a href="formas.html" aria-current="page"><span lang="es">Formas</span><span lang="en">Shapes</span></a>
+      <a href="combinado.html"><span lang="es">Combinado</span><span lang="en">Combined</span></a>
+    </nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <div class="portada">
+    <div>
+      <h1><span lang="es">Dos QR en uno.</span><span lang="en">Two QR codes in one.</span></h1>
+      <p class="entradilla" lang="es">Cada cuadrado se parte en un centro y un marco. El centro lleva un QR y el marco otro. El del centro lo lee la cámara de cualquier móvil. El del marco, solo el lector de QRPLUS.</p>
+      <p class="entradilla" lang="en">Each square is split into a centre and a frame. The centre carries one QR code and the frame another. Any phone camera reads the centre one. Only the QRPLUS reader sees the frame.</p>
+      <div class="botones">
+        <a class="boton lleno" href="https://github.com/pemasem/QRPLUS"><span lang="es">Ver el código</span><span lang="en">View the code</span></a>
+        <a class="boton" href="#teoria"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></a>
+      </div>
+    </div>
+    <figure class="visor separador">
+      <div class="marco-visor">
+        <img src="img/formas.png" width="444" height="444" data-alt-es="QRPLUS por formas: módulos enteros, con solo el centro o con solo el marco" data-alt-en="Shape QRPLUS: modules that are full, centre only or frame only" alt="QRPLUS por formas: módulos enteros, con solo el centro o con solo el marco">
+        <div class="lupa" aria-hidden="true" style="background-image:url(img/formas.png)"></div>
+      </div>
+      <div class="vistas" role="group" aria-label="Vistas / Views"><button type="button" data-src="img/formas.png" data-alt-es="QRPLUS por formas completo" data-alt-en="Complete shape QRPLUS" aria-pressed="true"><span lang="es">Completo</span><span lang="en">Complete</span><template class="es">La imagen impresa. Cada botón muestra una capa.<span class="solo-raton"> Pasa el ratón por encima para verla de cerca.</span></template><template class="en">The printed image. Each button shows one layer.<span class="solo-raton"> Hover over it for a close-up.</span></template></button><button type="button" data-src="img/formas_centros.png" data-alt-es="Solo los centros: un QR normal con módulos pequeños" data-alt-en="Centres only: an ordinary QR code with small modules" aria-pressed="false"><span lang="es">Capa A: centros</span><span lang="en">Layer A: centres</span><template class="es">Lo que ve un móvil: mira el centro de cada módulo, así que lee este QR. Es la dirección del proyecto.</template><template class="en">What a phone sees: it looks at the centre of each module, so it reads this QR code. It is the project address.</template></button><button type="button" data-src="img/formas_marcos.png" data-alt-es="Solo los marcos: el segundo QR" data-alt-en="Frames only: the second QR code" aria-pressed="false"><span lang="es">Capa B: marcos</span><span lang="en">Layer B: frames</span><template class="es">Lo que añade QRPLUS: los marcos forman un segundo QR, «Capa B · Layer B». Un lector normal no lo ve.</template><template class="en">What QRPLUS adds: the frames form a second QR code, “Capa B · Layer B”. An ordinary reader does not see it.</template></button></div>
+      <p class="nota" aria-live="polite"><span lang="es">La imagen impresa. Cada botón muestra una capa.<span class="solo-raton"> Pasa el ratón por encima para verla de cerca.</span></span><span lang="en">The printed image. Each button shows one layer.<span class="solo-raton"> Hover over it for a close-up.</span></span></p>
+    </figure>
+  </div>
+
+  <section id="teoria" aria-labelledby="t-estados">
+    <div class="seccion">
+      <h2 id="t-estados"><span lang="es">Cuatro formas, dos bits</span><span lang="en">Four shapes, two bits</span></h2>
+      <div class="cuerpo">
+        <p lang="es">Un módulo de QR normal está lleno o vacío. Aquí puede estar de cuatro maneras, y cuatro estados son dos bits: uno para la capa A, en el centro, y otro para la capa B, en el marco.</p>
+        <p lang="en">An ordinary QR module is filled or empty. Here it can take four shapes, and four states are two bits: one for layer A, in the centre, and one for layer B, in the frame.</p>
+        <div class="estados">
+          <figure><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/></svg><figcaption><span lang="es">Vacío</span><span lang="en">Empty</span><span class="sub"><span lang="es">ni A ni B</span><span lang="en">neither A nor B</span></span></figcaption></figure>
+          <figure><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="25" y="25" width="50" height="50" fill="#000"/></svg><figcaption><span lang="es">Centro</span><span lang="en">Centre</span><span class="sub"><span lang="es">solo A</span><span lang="en">A only</span></span></figcaption></figure>
+          <figure><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0 0h100v100H0zM25 25v50h50V25z" fill="#000" fill-rule="evenodd"/></svg><figcaption><span lang="es">Marco</span><span lang="en">Frame</span><span class="sub"><span lang="es">solo B</span><span lang="en">B only</span></span></figcaption></figure>
+          <figure><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="0" y="0" width="100" height="100" fill="#000"/></svg><figcaption><span lang="es">Entero</span><span lang="en">Full</span><span class="sub"><span lang="es">A y B</span><span lang="en">A and B</span></span></figcaption></figure>
+        </div>
+        <p lang="es">Los patrones de posición de las esquinas son iguales en los dos QR, así que salen enteros en negro y cualquier lector encuentra el código.</p>
+        <p lang="en">The finder patterns in the corners are the same in both QR codes, so they come out fully black and any reader finds the code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-movil">
+    <div class="seccion">
+      <h2 id="t-movil"><span lang="es">Por qué lo lee un móvil</span><span lang="en">Why a phone can read it</span></h2>
+      <div class="cuerpo">
+        <p lang="es">Un lector de QR no mira el módulo entero: busca la rejilla y toma una muestra en el centro de cada cuadrado. Si el centro es negro, el módulo es negro. Así lee la capa A y no se entera de que hay marcos.</p>
+        <p lang="en">A QR reader does not look at the whole module: it finds the grid and samples the centre of each square. If the centre is black, the module is black. That is how it reads layer A without noticing the frames.</p>
+        <p lang="es">Lo hemos comprobado con ZXing, el motor de lectura de muchas apps de Android: lee la capa A siempre. Con OpenCV pasa algo curioso: promedia el módulo entero y, si el centro es pequeño, lee la capa B. Cada lector ve una capa distinta.</p>
+        <p lang="en">We checked it with ZXing, the reading engine behind many Android apps: it always reads layer A. OpenCV does something curious: it averages the whole module and, if the centre is small, it reads layer B. Each reader sees a different layer.</p>
+        <p lang="es">La idea de un nivel público y otro oculto dentro de los módulos ya la publicaron Tkachenko y otros en 2016 con el <a href="https://hal-lirmm.ccsd.cnrs.fr/lirmm-01337360">Two-Level QR</a>, que usa texturas en lugar de centro y marco.</p>
+        <p lang="en">The idea of a public level and a hidden one inside the modules was published by Tkachenko et al. in 2016 as the <a href="https://hal-lirmm.ccsd.cnrs.fr/lirmm-01337360">Two-Level QR</a>, using textures instead of centre and frame.</p>
+        <p lang="es">Falta probarlo con la cámara del iPhone y con Google Lens. No sabemos cómo muestrean.</p>
+        <p lang="en">It still needs testing with the iPhone camera and Google Lens. We do not know how they sample.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-mitades">
+    <div class="seccion">
+      <h2 id="t-mitades"><span lang="es">¿Y medio cuadrado a cada lado?</span><span lang="en">What about half squares?</span></h2>
+      <div class="cuerpo">
+        <p lang="es">La primera idea fue partir el módulo en mitad izquierda y mitad derecha. También da cuatro estados, dos QR. Pero el centro del módulo cae justo en la raya entre las dos mitades, así que ningún lector normal lee nada.</p>
+        <p lang="en">The first idea was splitting the module into a left and a right half. That also gives four states, two QR codes. But the centre of the module falls right on the line between the halves, so no ordinary reader reads anything.</p>
+        <p lang="es">Además, partir en mitades es lo mismo que hacer módulos el doble de estrechos: un QR normal más denso guarda lo mismo. El centro y el marco no ganan capacidad, pero ganan algo que las mitades no tienen: una capa que cualquiera puede leer.</p>
+        <p lang="en">Besides, splitting into halves is the same as making modules half as wide: a denser ordinary QR code stores the same. Centre and frame gain no capacity either, but they gain something halves lack: a layer anyone can read.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-leer">
+    <div class="seccion">
+      <h2 id="t-leer"><span lang="es">Cómo se lee una foto</span><span lang="en">How a photo is read</span></h2>
+      <div class="cuerpo">
+        <ol class="pasos" lang="es">
+          <li>Leer la capa A con un lector normal. De paso, el lector dice dónde están las esquinas del código y su tamaño.</li>
+          <li>Enderezar la foto con esas esquinas y partirla en la rejilla de módulos.</li>
+          <li>Medir cuánta tinta hay en el marco de cada módulo y decidir lleno o vacío con un umbral calculado sobre la propia foto.</li>
+          <li>Leer la capa B como un QR normal.</li>
+        </ol>
+        <ol class="pasos" lang="en">
+          <li>Read layer A with an ordinary reader. Along the way, the reader reports where the code's corners are and its size.</li>
+          <li>Straighten the photo with those corners and split it into the module grid.</li>
+          <li>Measure how much ink is in each module's frame and decide filled or empty with a threshold computed on the photo itself.</li>
+          <li>Read layer B as an ordinary QR code.</li>
+        </ol>
+      </div>
+      <div class="ancho">
+        <figure style="margin-top:0">
+          <img class="qr" src="img/formas_foto.png" width="444" height="444" style="max-width:20rem" data-alt-es="Foto simulada del QRPLUS por formas: desenfocada, inclinada y con luz irregular" data-alt-en="Simulated photo of the shape QRPLUS: blurred, tilted and unevenly lit" alt="">
+          <figcaption><span lang="es">Foto simulada: desenfoque, perspectiva, luz irregular, ruido y JPEG.</span><span lang="en">Simulated photo: blur, perspective, uneven light, noise and JPEG.</span></figcaption>
+        </figure>
+        <div class="pareja">
+          <figure class="tira "><img class="qr" src="img/formas_foto_a.png" width="264" height="264" data-alt-es="Capa A separada de la foto" data-alt-en="Layer A separated from the photo" alt=""><figcaption><span lang="es">Capa A: github.com/pemasem/QRPLUS</span><span lang="en">Layer A: github.com/pemasem/QRPLUS</span></figcaption></figure><figure class="tira "><img class="qr" src="img/formas_foto_b.png" width="264" height="264" data-alt-es="Capa B separada de la foto" data-alt-en="Layer B separated from the photo" alt=""><figcaption><span lang="es">Capa B: «Capa B · Layer B»</span><span lang="en">Layer B: “Capa B · Layer B”</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-res">
+    <div class="seccion">
+      <h2 id="t-res"><span lang="es">Hasta dónde aguanta</span><span lang="en">How far it holds up</span></h2>
+      <div class="cuerpo">
+        <p lang="es">En el banco de pruebas, las dos capas se leyeron en las 25 fotos simuladas, con ruido de 0 a 15. Es más robusto que el color porque solo hay blanco y negro: no hay tonos que confundir.</p>
+        <p lang="en">In the test bench, both layers were read in all 25 simulated photos, with noise from 0 to 15. It is sturdier than colour because there is only black and white: no shades to mix up.</p>
+        <p lang="es">El precio es el tamaño: el marco necesita módulos grandes para verse bien. Las imágenes usan 12 píxeles por módulo.</p>
+        <p lang="en">The cost is size: the frame needs large modules to show clearly. The images use 12 pixels per module.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-uso">
+    <div class="seccion">
+      <h2 id="t-uso"><span lang="es">Pruébalo</span><span lang="en">Try it</span></h2>
+      <div class="cuerpo">
+<pre><code>pip install -e .
+qrplus codificar --modo formas -o formas.png "https://tu-web" "dato extra"
+qrplus decodificar --modo formas foto.jpg</code></pre>
+        <p lang="es">Imprime <code>formas.png</code> y apunta con la cámara del móvil: debería abrir la primera dirección. Después pasa una foto por <code>qrplus decodificar</code> para sacar las dos.</p>
+        <p lang="en">Print <code>formas.png</code> and point your phone camera at it: it should open the first address. Then pass a photo through <code>qrplus decodificar</code> to get both.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span><span lang="es">QRPLUS, licencia MIT.</span><span lang="en">QRPLUS, MIT licence.</span></span>
+  <a href="https://github.com/pemasem/QRPLUS">github.com/pemasem/QRPLUS</a>
+</footer>
+<script src="comun.js"></script>
+</body>
+</html>

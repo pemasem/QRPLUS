@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRPLUS combinado: formas y colores · QRPLUS combined: shapes and colour</title>
+<meta name="description" content="Cuatro códigos QR en uno combinando formas y colores; el primero lo lee cualquier móvil. Four QR codes in one combining shapes and colour; any phone reads the first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="icon" href="img/qr_3.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<header class="barra">
+  <a class="marca" href="index.html">
+    <svg class="registro" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#000" stroke-width="1.5"/><path d="M11 0v22M0 11h22" stroke="#000" stroke-width="1.5"/></svg>
+    QRPLUS
+  </a>
+  <div class="barra-dcha">
+    <nav class="nav" aria-label="Modos / Modes">
+      <a href="colores.html"><span lang="es">Colores</span><span lang="en">Colour</span></a>
+      <a href="formas.html"><span lang="es">Formas</span><span lang="en">Shapes</span></a>
+      <a href="combinado.html" aria-current="page"><span lang="es">Combinado</span><span lang="en">Combined</span></a>
+    </nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <div class="portada">
+    <div>
+      <h1><span lang="es">Cuatro QR en uno.</span><span lang="en">Four QR codes in one.</span></h1>
+      <p class="entradilla" lang="es">Formas y colores a la vez. El centro de cada cuadrado es un QR en blanco y negro que lee cualquier móvil. El marco lleva otros tres QR, uno por cada tinta: cian, magenta y amarilla.</p>
+      <p class="entradilla" lang="en">Shapes and colour at once. The centre of each square is a black and white QR code any phone can read. The frame carries three more, one per ink: cyan, magenta and yellow.</p>
+      <div class="botones">
+        <a class="boton lleno" href="https://github.com/pemasem/QRPLUS"><span lang="es">Ver el código</span><span lang="en">View the code</span></a>
+        <a class="boton" href="#teoria"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></a>
+      </div>
+    </div>
+    <figure class="visor separador">
+      <div class="marco-visor">
+        <img src="img/combinado.png" width="444" height="444" data-alt-es="QRPLUS combinado: centros en blanco y negro y marcos de colores" data-alt-en="Combined QRPLUS: black and white centres and coloured frames" alt="QRPLUS combinado: centros en blanco y negro y marcos de colores">
+        <div class="lupa" aria-hidden="true" style="background-image:url(img/combinado.png)"></div>
+      </div>
+      <div class="vistas" role="group" aria-label="Vistas / Views"><button type="button" data-src="img/combinado.png" data-alt-es="QRPLUS combinado completo" data-alt-en="Complete combined QRPLUS" aria-pressed="true"><span lang="es">Completo</span><span lang="en">Complete</span><template class="es">La imagen impresa. Cada botón muestra una capa.<span class="solo-raton"> Pasa el ratón por encima para verla de cerca.</span></template><template class="en">The printed image. Each button shows one layer.<span class="solo-raton"> Hover over it for a close-up.</span></template></button><button type="button" data-src="img/combinado_centros.png" data-alt-es="Solo los centros: un QR normal" data-alt-en="Centres only: an ordinary QR code" aria-pressed="false"><span class="punto" style="background:#000"></span><span lang="es">A</span><span lang="en">A</span><template class="es">Capa A, los centros: lo que lee la cámara de cualquier móvil. Es la dirección del proyecto.</template><template class="en">Layer A, the centres: what any phone camera reads. It is the project address.</template></button><button type="button" data-src="img/combinado_marco_b.png" data-alt-es="Marcos con tinta cian" data-alt-en="Frames with cyan ink" aria-pressed="false"><span class="punto" style="background:var(--cian)"></span><span lang="es">B</span><span lang="en">B</span><template class="es">Capa B, la tinta cian de los marcos: «Capa B · Layer B».</template><template class="en">Layer B, the cyan ink in the frames: “Capa B · Layer B”.</template></button><button type="button" data-src="img/combinado_marco_c.png" data-alt-es="Marcos con tinta magenta" data-alt-en="Frames with magenta ink" aria-pressed="false"><span class="punto" style="background:var(--magenta)"></span><span lang="es">C</span><span lang="en">C</span><template class="es">Capa C, la tinta magenta de los marcos: «Capa C · Layer C».</template><template class="en">Layer C, the magenta ink in the frames: “Capa C · Layer C”.</template></button><button type="button" data-src="img/combinado_marco_d.png" data-alt-es="Marcos con tinta amarilla" data-alt-en="Frames with yellow ink" aria-pressed="false"><span class="punto" style="background:var(--amarillo)"></span><span lang="es">D</span><span lang="en">D</span><template class="es">Capa D, la tinta amarilla de los marcos: «Capa D · Layer D».</template><template class="en">Layer D, the yellow ink in the frames: “Capa D · Layer D”.</template></button></div>
+      <p class="nota" aria-live="polite"><span lang="es">La imagen impresa. Cada botón muestra una capa.<span class="solo-raton"> Pasa el ratón por encima para verla de cerca.</span></span><span lang="en">The printed image. Each button shows one layer.<span class="solo-raton"> Hover over it for a close-up.</span></span></p>
+    </figure>
+  </div>
+
+  <section id="teoria" aria-labelledby="t-mezcla">
+    <div class="seccion">
+      <h2 id="t-mezcla"><span lang="es">Centro en blanco y negro, marco en color</span><span lang="en">Black and white centre, colour frame</span></h2>
+      <div class="cuerpo">
+        <p lang="es">El centro tiene dos estados: lleno o vacío. Esa es la capa A. El marco se pinta con tres tintas que se mezclan, como en el <a href="colores.html">modo de colores</a>: ocho colores, tres bits, capas B, C y D. En total, 2 × 8 = 16 estados por módulo, que son 4 bits.</p>
+        <p lang="en">The centre has two states: filled or empty. That is layer A. The frame is painted with three inks that mix, as in <a href="colores.html">colour mode</a>: eight colours, three bits, layers B, C and D. In total 2 × 8 = 16 states per module, which is 4 bits.</p>
+        <div class="estados">
+          <figure><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/></svg><figcaption><span lang="es">Nada</span><span lang="en">Nothing</span><span class="sub"><span lang="es">ninguna capa</span><span lang="en">no layer</span></span></figcaption></figure>
+          <figure><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0 0h100v100H0zM25 25v50h50V25z" fill="#00ffff" fill-rule="evenodd"/><rect x="25" y="25" width="50" height="50" fill="#000"/></svg><figcaption><span lang="es">Centro y cian</span><span lang="en">Centre and cyan</span><span class="sub">A + B</span></figcaption></figure>
+          <figure><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0 0h100v100H0zM25 25v50h50V25z" fill="#ff0000" fill-rule="evenodd"/><rect x="25" y="25" width="50" height="50" fill="#fff"/></svg><figcaption><span lang="es">Marco rojo</span><span lang="en">Red frame</span><span class="sub"><span lang="es">magenta + amarillo: C + D</span><span lang="en">magenta + yellow: C + D</span></span></figcaption></figure>
+          <figure><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#fff" stroke="#bbb" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0 0h100v100H0zM25 25v50h50V25z" fill="#000" fill-rule="evenodd"/><rect x="25" y="25" width="50" height="50" fill="#000"/></svg><figcaption><span lang="es">Todo negro</span><span lang="en">All black</span><span class="sub"><span lang="es">las cuatro capas</span><span lang="en">all four layers</span></span></figcaption></figure>
+        </div>
+        <p lang="es">Los patrones de posición son iguales en los cuatro QR y salen enteros en negro.</p>
+        <p lang="en">The finder patterns are the same in all four QR codes and come out fully black.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-seis">
+    <div class="seccion">
+      <h2 id="t-seis"><span lang="es">Por qué 4 y no 6</span><span lang="en">Why 4, not 6</span></h2>
+      <div class="cuerpo">
+        <p lang="es">Se podría pintar también el centro con las tres tintas: 8 × 8 = 64 estados, 6 capas. Pero entonces el centro deja de ser blanco o negro, ningún lector normal lee nada y además cuesta más localizar el código en la foto.</p>
+        <p lang="en">The centre could also be painted with the three inks: 8 × 8 = 64 states, 6 layers. But then the centre is no longer black or white, no ordinary reader reads anything, and finding the code in the photo gets harder.</p>
+        <p lang="es">Con 4 capas, la primera funciona como un QR de siempre. Puede llevar la dirección web para cualquiera, y las otras tres, datos para quien tenga el lector.</p>
+        <p lang="en">With 4 layers, the first works like any QR code. It can carry the web address for everyone, and the other three can hold data for whoever has the reader.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-fiable">
+    <div class="seccion">
+      <h2 id="t-fiable"><span lang="es">Más fiable que cuatro capas de color</span><span lang="en">Sturdier than four colour layers</span></h2>
+      <div class="cuerpo">
+        <p lang="es">En el modo de colores, la cuarta capa obliga a un canal a usar cuatro tonos de tinta, y los tonos parecidos se confunden en una foto. Aquí cada zona lleva como mucho un bit por tinta: solo hay que distinguir tinta o papel.</p>
+        <p lang="en">In colour mode, the fourth layer forces one channel to use four ink shades, and similar shades blur together in a photo. Here each zone carries at most one bit per ink: you only need to tell ink from paper.</p>
+        <table class="resultados comparativa">
+          <caption class="salto"><span lang="es">Fotos simuladas en las que se leyeron las cuatro capas</span><span lang="en">Simulated photos in which all four layers were read</span></caption>
+          <thead><tr><th scope="col"><span lang="es">Cuatro capas</span><span lang="en">Four layers</span></th><th scope="col"><span lang="es">Ruido</span><span lang="en">Noise</span> 0</th><th scope="col">6</th><th scope="col">10</th><th scope="col">15</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span lang="es">Solo colores</span><span lang="en">Colour only</span></th><td>5/5</td><td>5/5</td><td>4/5</td><td>3/5</td></tr>
+            <tr><th scope="row"><span lang="es">Combinado</span><span lang="en">Combined</span></th><td>5/5</td><td>5/5</td><td>5/5</td><td>5/5</td></tr>
+          </tbody>
+        </table>
+        <p lang="es">El precio, igual que en el modo de formas, son los módulos grandes: 12 píxeles por módulo en estas imágenes.</p>
+        <p lang="en">The cost, as in shape mode, is large modules: 12 pixels per module in these images.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-leer">
+    <div class="seccion">
+      <h2 id="t-leer"><span lang="es">Cómo se lee una foto</span><span lang="en">How a photo is read</span></h2>
+      <div class="cuerpo">
+        <ol class="pasos" lang="es">
+          <li>Un lector normal lee la capa A y dice dónde están las esquinas del código.</li>
+          <li>La foto se endereza y se parte en la rejilla de módulos.</li>
+          <li>En el marco de cada módulo se mide la tinta de cada canal: cian, magenta y amarilla.</li>
+          <li>Cada tinta da un QR en blanco y negro que se lee como uno normal.</li>
+        </ol>
+        <ol class="pasos" lang="en">
+          <li>An ordinary reader reads layer A and reports where the code's corners are.</li>
+          <li>The photo is straightened and split into the module grid.</li>
+          <li>Each module's frame is measured for each ink: cyan, magenta and yellow.</li>
+          <li>Each ink gives a black and white QR code that is read like an ordinary one.</li>
+        </ol>
+      </div>
+      <div class="ancho">
+        <figure style="margin-top:0">
+          <img class="qr" src="img/combinado_foto.png" width="444" height="444" style="max-width:20rem" data-alt-es="Foto simulada del QRPLUS combinado: desenfocada, inclinada y con luz irregular" data-alt-en="Simulated photo of the combined QRPLUS: blurred, tilted and unevenly lit" alt="">
+          <figcaption><span lang="es">Foto simulada: desenfoque, perspectiva, luz irregular, ruido y JPEG.</span><span lang="en">Simulated photo: blur, perspective, uneven light, noise and JPEG.</span></figcaption>
+        </figure>
+        <div class="cuatro">
+          <figure class="tira k"><img class="qr" src="img/combinado_foto_a.png" width="264" height="264" data-alt-es="Capa A separada de la foto" data-alt-en="Layer A separated from the photo" alt=""><figcaption><span lang="es">A: github.com/pemasem/QRPLUS</span><span lang="en">A: github.com/pemasem/QRPLUS</span></figcaption></figure>
+          <figure class="tira c"><img class="qr" src="img/combinado_foto_b.png" width="264" height="264" data-alt-es="Capa B separada de la foto" data-alt-en="Layer B separated from the photo" alt=""><figcaption><span lang="es">B: «Capa B · Layer B»</span><span lang="en">B: “Capa B · Layer B”</span></figcaption></figure>
+          <figure class="tira m"><img class="qr" src="img/combinado_foto_c.png" width="264" height="264" data-alt-es="Capa C separada de la foto" data-alt-en="Layer C separated from the photo" alt=""><figcaption><span lang="es">C: «Capa C · Layer C»</span><span lang="en">C: “Capa C · Layer C”</span></figcaption></figure>
+          <figure class="tira y"><img class="qr" src="img/combinado_foto_d.png" width="264" height="264" data-alt-es="Capa D separada de la foto" data-alt-en="Layer D separated from the photo" alt=""><figcaption><span lang="es">D: «Capa D · Layer D»</span><span lang="en">D: “Capa D · Layer D”</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-uso">
+    <div class="seccion">
+      <h2 id="t-uso"><span lang="es">Pruébalo</span><span lang="en">Try it</span></h2>
+      <div class="cuerpo">
+<pre><code>pip install -e .
+qrplus codificar --modo combinado -o combinado.png "https://tu-web" "B" "C" "D"
+qrplus decodificar --modo combinado foto.jpg</code></pre>
+        <p lang="es">La cámara del móvil debería abrir la primera dirección. Las otras tres capas salen con <code>qrplus decodificar</code>. Falta probarlo con papel impreso y con móviles reales.</p>
+        <p lang="en">Your phone camera should open the first address. The other three layers come out with <code>qrplus decodificar</code>. It still needs testing on printed paper and real phones.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span><span lang="es">QRPLUS, licencia MIT.</span><span lang="en">QRPLUS, MIT licence.</span></span>
+  <a href="https://github.com/pemasem/QRPLUS">github.com/pemasem/QRPLUS</a>
+</footer>
+<script src="comun.js"></script>
+</body>
+</html>

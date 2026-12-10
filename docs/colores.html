@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QRPLUS por colores · QRPLUS with colour</title>
+<meta name="description" content="QRPLUS apila hasta 8 códigos QR en una sola imagen usando el color. QRPLUS stacks up to 8 QR codes in one image using colour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="icon" href="img/qr_3.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="barra">
+  <a class="marca" href="index.html">
+    <svg class="registro" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#000" stroke-width="1.5"/><path d="M11 0v22M0 11h22" stroke="#000" stroke-width="1.5"/></svg>
+    QRPLUS
+  </a>
+  <div class="barra-dcha">
+    <nav class="nav" aria-label="Modos / Modes">
+      <a href="colores.html" aria-current="page"><span lang="es">Colores</span><span lang="en">Colour</span></a>
+      <a href="formas.html"><span lang="es">Formas</span><span lang="en">Shapes</span></a>
+      <a href="combinado.html"><span lang="es">Combinado</span><span lang="en">Combined</span></a>
+    </nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="portada">
+    <div>
+      <h1><span lang="es">Tres QR en uno.</span><span lang="en">Three QR codes in one.</span></h1>
+      <p class="entradilla" lang="es">Un código QR es blanco y negro: un bit por cuadrado. Si lo imprimes en color, cada cuadrado puede llevar varios bits, y en la misma imagen caben varios QR a la vez.</p>
+      <p class="entradilla" lang="en">A QR code is black and white: one bit per square. Print it in colour and each square can carry several bits, so several QR codes fit in the same image.</p>
+      <div class="botones">
+        <a class="boton lleno" href="https://github.com/pemasem/QRPLUS"><span lang="es">Ver el código</span><span lang="en">View the code</span></a>
+        <a class="boton" href="#teoria"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></a>
+      </div>
+    </div>
+
+    <figure class="separador">
+      <div class="planchas" id="planchas" role="img" data-alt-es="Un QR de colores que se separa en tres planchas, una cian, una magenta y una amarilla. Cada plancha es un QR normal." data-alt-en="A colour QR code splitting into three plates, cyan, magenta and yellow. Each plate is an ordinary QR code.">
+        <noscript><img class="qr" src="img/qr_3.png" alt="QRPLUS de tres capas / three-layer QRPLUS"></noscript>
+      </div>
+      <div class="control">
+        <label for="separacion"><span lang="es">Separa las planchas</span><span lang="en">Pull the plates apart</span></label>
+        <input id="separacion" type="range" min="0" max="100" value="0">
+        <ul class="leyenda-planchas">
+          <li><span class="punto" style="background:var(--cian)"></span><span lang="es">capa 1, cian</span><span lang="en">layer 1, cyan</span></li>
+          <li><span class="punto" style="background:var(--magenta)"></span><span lang="es">capa 2, magenta</span><span lang="en">layer 2, magenta</span></li>
+          <li><span class="punto" style="background:var(--amarillo)"></span><span lang="es">capa 3, amarilla</span><span lang="en">layer 3, yellow</span></li>
+        </ul>
+      </div>
+    </figure>
+  </div>
+
+  <section id="teoria" aria-labelledby="t-bit">
+    <div class="seccion">
+      <h2 id="t-bit"><span lang="es">Un QR guarda un bit por módulo</span><span lang="en">A QR code stores one bit per module</span></h2>
+      <div class="cuerpo">
+        <p lang="es">Cada cuadrado de un QR, el módulo, está lleno o vacío. Eso es un bit. Los tres cuadrados grandes de las esquinas son los patrones de posición: le dicen al lector dónde está el código y cómo está girado.</p>
+        <p lang="en">Each square in a QR code, the module, is either filled or empty. That is one bit. The three big squares in the corners are the finder patterns: they tell the reader where the code is and how it is rotated.</p>
+        <p lang="es">Un píxel de una imagen en color tiene tres canales, rojo, verde y azul, y cada uno puede valer de 0 a 255. Con solo encender o apagar cada canal ya hay tres bits por módulo, que son tres QR.</p>
+        <p lang="en">A pixel in a colour image has three channels, red, green and blue, each ranging from 0 to 255. Just switching each channel on or off already gives three bits per module, which means three QR codes.</p>
+        <div class="pareja">
+          <figure>
+            <img class="qr" src="img/qr_1.png" width="296" height="296" data-alt-es="QR normal en blanco y negro con la dirección del proyecto" data-alt-en="Ordinary black and white QR code with the project address" alt="">
+            <figcaption><span lang="es">Un QR normal: 1 bit por módulo.</span><span lang="en">An ordinary QR code: 1 bit per module.</span></figcaption>
+          </figure>
+          <figure>
+            <img class="qr" src="img/qr_3.png" width="296" height="296" data-alt-es="QRPLUS de tres capas en ocho colores" data-alt-en="Three-layer QRPLUS in eight colours" alt="">
+            <figcaption><span lang="es">El mismo tamaño con 3 capas: 3 bits por módulo.</span><span lang="en">Same size with 3 layers: 3 bits per module.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-tinta">
+    <div class="seccion">
+      <h2 id="t-tinta"><span lang="es">Ocho colores, como las tintas de una imprenta</span><span lang="en">Eight colours, like a printer's inks</span></h2>
+      <div class="cuerpo">
+        <p lang="es">QRPLUS piensa en tinta, no en luz. La capa 1 es la tinta cian, la 2 la magenta y la 3 la amarilla. Si un módulo es negro en una capa, lleva esa tinta. Las tintas se mezclan y salen ocho colores.</p>
+        <p lang="en">QRPLUS thinks in ink, not light. Layer 1 is cyan ink, layer 2 magenta and layer 3 yellow. If a module is black in a layer, it gets that ink. The inks mix into eight colours.</p>
+        <p lang="es">Un módulo vacío en todas las capas queda blanco y uno lleno en todas queda negro. Los patrones de posición son iguales en todos los QR, así que salen negros y cualquier lector los encuentra.</p>
+        <p lang="en">A module empty in every layer stays white; one filled in every layer turns black. The finder patterns are the same in every QR code, so they come out black and any reader can find them.</p>
+        <div class="paleta" id="paleta" role="group" aria-label="Paleta / Palette"></div>
+        <p class="detalle-color" id="detalle-color" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-limite">
+    <div class="seccion">
+      <h2 id="t-limite"><span lang="es">Por qué 8 y no 256</span><span lang="en">Why 8, not 256</span></h2>
+      <div class="cuerpo">
+        <p lang="es">La primera idea fue: si cada píxel tiene 256 colores, caben 256 QR. Pero un píxel solo tiene un color a la vez. El color tiene que decir en qué QR ese módulo es negro, y cada QR añadido dobla las combinaciones posibles.</p>
+        <p lang="en">The first idea was: if each pixel has 256 colours, 256 QR codes should fit. But a pixel holds only one colour at a time. The colour has to say in which QR codes that module is black, and every QR code you add doubles the possible combinations.</p>
+        <p class="formula">2<sup>8</sup> = 256
+          <small lang="es">256 colores son 8 bits, o sea 8 capas. Para 256 capas harían falta 2<sup>256</sup> colores.</small>
+          <small lang="en">256 colours are 8 bits, which means 8 layers. 256 layers would need 2<sup>256</sup> colours.</small>
+        </p>
+        <p lang="es">Con más de tres capas, un canal tiene que llevar varias y usa varios niveles de tinta: 4 niveles para 2 capas y 8 para 3. Los niveles van en código Gray, así que confundir un tono con el de al lado estropea una sola capa.</p>
+        <p lang="en">With more than three layers, a channel has to carry several and uses several ink levels: 4 levels for 2 layers, 8 for 3. The levels follow a Gray code, so mistaking one shade for its neighbour damages only one layer.</p>
+        <figure>
+          <img class="qr" src="img/qr_8.png" width="296" height="296" style="max-width:17rem" data-alt-es="QRPLUS de ocho capas con muchos tonos parecidos" data-alt-en="Eight-layer QRPLUS with many similar shades" alt="">
+          <figcaption><span lang="es">Ocho capas. En pantalla se leen las ocho. En una foto, los tonos vecinos se confunden.</span><span lang="en">Eight layers. On screen all eight read. In a photo, neighbouring shades blur together.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-leer">
+    <div class="seccion">
+      <h2 id="t-leer"><span lang="es">Cómo se lee una foto</span><span lang="en">How a photo is read</span></h2>
+      <div class="cuerpo">
+        <ol class="pasos" lang="es">
+          <li>Calibrar: el blanco del margen y el negro de los patrones de posición dicen cómo son el papel y la luz en esa foto.</li>
+          <li>Separar: cada píxel se pasa a cantidad de tinta por canal y de ahí a los bits de cada capa.</li>
+          <li>Leer: cada capa es ya un QR en blanco y negro y la lee un lector normal (OpenCV).</li>
+        </ol>
+        <ol class="pasos" lang="en">
+          <li>Calibrate: the white margin and the black finder patterns tell what the paper and the light look like in that photo.</li>
+          <li>Separate: each pixel becomes an amount of ink per channel, and from there the bits of each layer.</li>
+          <li>Read: each layer is now a black and white QR code, read by a standard reader (OpenCV).</li>
+        </ol>
+      </div>
+      <div class="ancho">
+        <figure style="margin-top:0">
+          <img class="qr" src="img/foto_3.png" width="360" height="360" style="max-width:20rem" data-alt-es="Foto simulada del QRPLUS: desenfocada, inclinada y con luz irregular" data-alt-en="Simulated photo of the QRPLUS: blurred, tilted and unevenly lit" alt="">
+          <figcaption><span lang="es">Foto simulada: desenfoque, perspectiva, luz irregular, ruido y JPEG.</span><span lang="en">Simulated photo: blur, perspective, uneven light, noise and JPEG.</span></figcaption>
+        </figure>
+        <div class="trio">
+          <figure class="tira c"><img class="qr" src="img/foto_3_capa_1.png" width="360" height="360" data-alt-es="Capa 1 separada: QR con la dirección del proyecto" data-alt-en="Layer 1 separated: QR code with the project address" alt=""><figcaption><span lang="es">Capa 1: github.com/pemasem/QRPLUS</span><span lang="en">Layer 1: github.com/pemasem/QRPLUS</span></figcaption></figure>
+          <figure class="tira m"><img class="qr" src="img/foto_3_capa_2.png" width="360" height="360" data-alt-es="Capa 2 separada" data-alt-en="Layer 2 separated" alt=""><figcaption><span lang="es">Capa 2: «Capa 2 · Layer 2»</span><span lang="en">Layer 2: “Capa 2 · Layer 2”</span></figcaption></figure>
+          <figure class="tira y"><img class="qr" src="img/foto_3_capa_3.png" width="360" height="360" data-alt-es="Capa 3 separada" data-alt-en="Layer 3 separated" alt=""><figcaption><span lang="es">Capa 3: «Capa 3 · Layer 3»</span><span lang="en">Layer 3: “Capa 3 · Layer 3”</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-res">
+    <div class="seccion">
+      <h2 id="t-res"><span lang="es">Hasta dónde aguanta</span><span lang="en">How far it holds up</span></h2>
+      <div class="cuerpo">
+        <p lang="es">Cinco fotos simuladas por casilla. Cada cuadrado lleno es una foto en la que se leyeron todas las capas. El ruido es la desviación típica en niveles de 0 a 255.</p>
+        <p lang="en">Five simulated photos per cell. Each filled square is a photo in which every layer was read. Noise is the standard deviation on a 0–255 scale.</p>
+        <table class="resultados" id="resultados">
+          <caption class="salto"><span lang="es">Fotos leídas por número de capas y nivel de ruido</span><span lang="en">Photos read by number of layers and noise level</span></caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+        <p lang="es">Tres capas se leen siempre. De cuatro a seis depende de la foto. Siete y ocho no pasan con el lector actual. Queda medirlo con fotos reales de papel impreso.</p>
+        <p lang="en">Three layers always read. Four to six depend on the photo. Seven and eight fail with the current reader. Real photos of printed paper are still to be measured.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-uso">
+    <div class="seccion">
+      <h2 id="t-uso"><span lang="es">Pruébalo</span><span lang="en">Try it</span></h2>
+      <div class="cuerpo">
+        <p lang="es">Necesitas Python 3.10 o superior. El lector de QR del móvil no separa colores: hace falta este lector.</p>
+        <p lang="en">You need Python 3.10 or later. Your phone's QR reader does not separate colours: you need this reader.</p>
+<pre><code>git clone https://github.com/pemasem/QRPLUS
+cd QRPLUS
+pip install -e .
+
+qrplus codificar -o tres.png "texto 1" "texto 2" "texto 3"
+qrplus decodificar foto.jpg --planos capas/</code></pre>
+        <p lang="es">Imprime <code>tres.png</code>, hazle una foto con el móvil y pásala a <code>qrplus decodificar</code>. La opción <code>--planos</code> guarda cada capa separada para ver dónde falla.</p>
+        <p lang="en">Print <code>tres.png</code>, take a photo with your phone and pass it to <code>qrplus decodificar</code>. The <code>--planos</code> option saves each separated layer so you can see where it fails.</p>
+        <p lang="es">Hay un formato parecido, <a href="https://github.com/jabcode/jabcode">JAB Code</a> (ISO/IEC 23634), que usa 4 u 8 colores pero con un formato propio. QRPLUS apila QR normales.</p>
+        <p lang="en">A related format, <a href="https://github.com/jabcode/jabcode">JAB Code</a> (ISO/IEC 23634), uses 4 or 8 colours with its own format. QRPLUS stacks ordinary QR codes.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <span><span lang="es">QRPLUS, licencia MIT.</span><span lang="en">QRPLUS, MIT licence.</span></span>
+  <a href="https://github.com/pemasem/QRPLUS">github.com/pemasem/QRPLUS</a>
+</footer>
+
+<script>
+(() => {
+  const html = document.documentElement;
+  document.addEventListener("idioma", () => pintarDetalle());
+
+  /* Paleta de 8 colores: bit de cada capa = tinta C, M, Y */
+  const nombres = {
+    es: ["Blanco", "Cian", "Magenta", "Azul", "Amarillo", "Verde", "Rojo", "Negro"],
+    en: ["White", "Cyan", "Magenta", "Blue", "Yellow", "Green", "Red", "Black"],
+  };
+  const paleta = document.getElementById("paleta");
+  let elegido = 7;
+  for (let i = 0; i < 8; i++) {
+    const capas = [i & 1, (i >> 1) & 1, (i >> 2) & 1];
+    const rgb = capas.map(b => b ? 0 : 255);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.i = i;
+    b.innerHTML =
+      `<span class="muestra" style="background:rgb(${rgb})"></span>` +
+      `<span class="datos"><span class="nombre"></span>` +
+      `<span class="bits" aria-hidden="true">${capas.map(x => `<i class="${x ? "on" : ""}"></i>`).join("")}</span></span>`;
+    b.addEventListener("click", () => { elegido = i; pintarDetalle(); });
+    paleta.appendChild(b);
+  }
+  function pintarDetalle() {
+    const lang = html.dataset.lang;
+    paleta.querySelectorAll("button").forEach(b => {
+      const i = +b.dataset.i;
+      b.querySelector(".nombre").textContent = nombres[lang][i];
+      b.setAttribute("aria-pressed", String(i === elegido));
+    });
+    const activas = [1, 2, 3].filter((_, k) => (elegido >> k) & 1);
+    const n = nombres[lang][elegido];
+    const d = document.getElementById("detalle-color");
+    if (lang === "es") {
+      d.textContent = activas.length === 0 ? `${n}: el módulo está vacío en las tres capas.`
+        : activas.length === 3 ? `${n}: el módulo está lleno en las tres capas.`
+        : `${n}: el módulo está lleno en la capa ${activas.join(" y la ")} y vacío en las demás.`;
+    } else {
+      d.textContent = activas.length === 0 ? `${n}: the module is empty in all three layers.`
+        : activas.length === 3 ? `${n}: the module is filled in all three layers.`
+        : `${n}: the module is filled in layer ${activas.join(" and ")} and empty in the rest.`;
+    }
+  }
+
+  /* Tabla de resultados del banco de pruebas */
+  const ruidos = [0, 3, 6, 10, 15];
+  const datos = [[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5],[5,5,5,4,3],[4,3,3,4,1],[2,2,2,4,1],[0,0,0,0,0],[0,0,0,0,0]];
+  const tabla = document.getElementById("resultados");
+  tabla.tHead.innerHTML = `<tr><th scope="col"><span lang="es">Capas</span><span lang="en">Layers</span></th>` +
+    ruidos.map(r => `<th scope="col"><span lang="es">Ruido</span><span lang="en">Noise</span> ${r}</th>`).join("") + "</tr>";
+  tabla.tBodies[0].innerHTML = datos.map((fila, n) =>
+    `<tr><th scope="row">${n + 1}</th>` + fila.map(ok =>
+      `<td><span class="aciertos" aria-hidden="true">${Array.from({length: 5}, (_, k) => `<i class="${k < ok ? "on" : ""}"></i>`).join("")}</span><span class="cifra">${ok}/5</span><span class="salto">${ok}/5</span></td>`
+    ).join("") + "</tr>").join("");
+  tabla.querySelectorAll(".cifra").forEach(c => c.setAttribute("aria-hidden", "true"));
+
+  /* Planchas: la imagen real separada en sus tres tintas */
+  const caja = document.getElementById("planchas");
+  const rango = document.getElementById("separacion");
+  const tintas = [[0, 166, 224], [228, 0, 124], [255, 225, 0]];
+  const direcciones = [[-1, -1], [1, -1], [0, 1]];
+  const lienzos = [];
+  const img = new Image();
+  img.onload = () => {
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const fuente = document.createElement("canvas");
+    fuente.width = w; fuente.height = h;
+    const fx = fuente.getContext("2d");
+    fx.drawImage(img, 0, 0);
+    let px;
+    try { px = fx.getImageData(0, 0, w, h).data; }
+    catch (e) { caja.innerHTML = `<img class="qr" src="img/qr_3.png" alt="">`; return; }
+    for (let c = 0; c < 3; c++) {
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.setAttribute("aria-hidden", "true");
+      const cx = cv.getContext("2d");
+      const out = cx.createImageData(w, h);
+      for (let p = 0; p < px.length; p += 4) {
+        const tinta = px[p + c] < 128;
+        const color = tinta ? tintas[c] : [255, 255, 255];
+        out.data[p] = color[0]; out.data[p + 1] = color[1]; out.data[p + 2] = color[2]; out.data[p + 3] = 255;
+      }
+      cx.putImageData(out, 0, 0);
+      caja.appendChild(cv);
+      lienzos.push(cv);
+    }
+    mover(+rango.value);
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!quieto) {
+      /* Un solo movimiento al cargar: las planchas llegan desde fuera y encajan. */
+      const inicio = performance.now(), dura = 1400;
+      const paso = t => {
+        const k = Math.min(1, (t - inicio) / dura);
+        const e = 1 - Math.pow(1 - k, 3);
+        mover(60 * (1 - e));
+        if (k < 1 && rango.dataset.tocado !== "1") requestAnimationFrame(paso);
+        else if (rango.dataset.tocado !== "1") mover(0);
+      };
+      requestAnimationFrame(paso);
+    }
+  };
+  img.src = "img/qr_3.png";
+
+  function mover(v) {
+    const lado = caja.clientWidth;
+    lienzos.forEach((cv, c) => {
+      /* Al 100 %: planchas al 48 % y desplazadas un 26 %, dentro de la caja. */
+      const d = (v / 100) * lado * 0.26;
+      const [dx, dy] = direcciones[c];
+      const escala = 1 - (v / 100) * 0.52;
+      cv.style.transform = `translate(${dx * d}px, ${dy * d}px) scale(${escala})`;
+    });
+  }
+  rango.addEventListener("input", () => { rango.dataset.tocado = "1"; mover(+rango.value); });
+  addEventListener("resize", () => mover(+rango.value));
+
+})();
+</script>
+<script src="comun.js"></script>
+</body>
+</html>

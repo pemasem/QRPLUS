@@ -1,8 +1,18 @@
 # QRPLUS
 
-Varios códigos QR superpuestos en una sola imagen en color. Un QR normal guarda 1 bit por módulo (blanco o negro). QRPLUS usa el color para guardar varios a la vez y los separa al leer.
+Varios códigos QR en uno. Un QR normal guarda 1 bit por módulo (blanco o negro). QRPLUS prueba tres maneras de guardar más:
 
-**Página con la teoría y ejemplos (español e inglés): https://pemasem.github.io/QRPLUS/**
+| Modo | Capas | ¿Un móvil lee la primera? | Página |
+|---|---|---|---|
+| Colores | 1 a 8 (fiable con 3) | No | [colores](https://pemasem.github.io/QRPLUS/colores.html) |
+| Formas: centro y marco de cada módulo | 2 | Sí | [formas](https://pemasem.github.io/QRPLUS/formas.html) |
+| Combinado: centro en B/N y marco en color | 4 | Sí | [combinado](https://pemasem.github.io/QRPLUS/combinado.html) |
+
+«Un móvil lee la primera» está comprobado con ZXing. Falta probarlo con la cámara del iPhone, con Google Lens y con papel impreso.
+
+El resto de este README explica el modo de colores. Los otros dos están en sus páginas y en `qrplus/formas.py` y `qrplus/combinado.py`.
+
+**Páginas con la teoría y ejemplos (español e inglés): https://pemasem.github.io/QRPLUS/**
 
 ![Tres QR en uno](ejemplos/tres_capas.png)
 
@@ -48,6 +58,10 @@ python -m venv .venv
 qrplus codificar -o tres.png "texto 1" "texto 2" "texto 3"
 qrplus decodificar foto.jpg               # detecta cuántas capas hay
 qrplus decodificar foto.jpg --capas 3 --planos capas/   # guarda cada capa en blanco y negro
+
+qrplus codificar --modo formas -o f.png "https://tu-web" "dato extra"
+qrplus codificar --modo combinado -o c.png "https://tu-web" "B" "C" "D"
+qrplus decodificar --modo combinado foto.jpg
 ```
 
 Desde Python:
@@ -74,7 +88,16 @@ print(decodificar(imagen).textos)            # ['uno', 'dos', 'tres']
 
 ## Trabajos parecidos
 
-[JAB Code](https://github.com/jabcode/jabcode) (Fraunhofer SIT, norma ISO/IEC 23634) es un código de barras en color de 4 u 8 colores. Tiene su propio formato. QRPLUS, en cambio, apila QR normales.
+La idea no es nueva. Cada parte ya está publicada:
+
+- [Kikuchi et al., ISPACS 2013](https://www-isys.sd.tmu.ac.jp/local/2013/ispacs2013_11_kikuchi.pdf): tres QR por canal de color, en YCbCr para que un lector normal lea uno.
+- [HiQ, CUHK 2017](https://arxiv.org/abs/1704.06447): QR de color de n capas y su lectura con el móvil.
+- [Two-Level QR, Tkachenko et al. 2016](https://hal-lirmm.ccsd.cnrs.fr/lirmm-01337360): nivel público legible por cualquier app y nivel privado en texturas dentro de los módulos.
+- [Back-compatible Color QR Codes, 2022](https://www.sciencedirect.com/science/article/pii/S0031320322004617): color añadido sin romper los lectores normales.
+- [HCC2D, 2010](https://annals-csis.org/proceedings/2010/pliks/79.pdf) y [JAB Code](https://github.com/jabcode/jabcode) (ISO/IEC 23634): códigos 2D de color.
+- [ChromaQR](https://github.com/w-henderson/ChromaQR), [qrgb](https://pypi.org/project/qrgb/), [multispecqr](https://pypi.org/project/multispecqr/): librerías de QR por canal.
+
+Lo que prueba QRPLUS es combinarlas: un centro en blanco y negro que lee cualquier móvil y tres capas de color en el marco. No hemos encontrado esta combinación publicada, lo que no quiere decir que no exista.
 
 ## Tests
 
