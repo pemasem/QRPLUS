@@ -1,89 +1,163 @@
 # QRPLUS
 
-Varios códigos QR en uno. Un QR normal guarda 1 bit por módulo (blanco o negro). QRPLUS prueba tres maneras de guardar más:
+Varios códigos QR en uno. Un QR normal guarda un bit en cada cuadrado: blanco o negro. QRPLUS prueba tres maneras de meter más de un QR en el mismo espacio: **con colores**, **con formas** o **combinando las dos**.
 
-| Modo | Capas | ¿Un móvil lee la primera? | Página |
-|---|---|---|---|
-| Colores | 1 a 8 (fiable con 3) | No | [colores](https://pemasem.github.io/QRPLUS/colores.html) |
-| Formas: centro y marco de cada módulo | 2 | Sí | [formas](https://pemasem.github.io/QRPLUS/formas.html) |
-| Combinado: centro en B/N y marco en color | 4 | Sí | [combinado](https://pemasem.github.io/QRPLUS/combinado.html) |
+**Web con la teoría y ejemplos interactivos, en español e inglés: https://pemasem.github.io/QRPLUS/**
 
-«Un móvil lee la primera» está comprobado con ZXing. Falta probarlo con la cámara del iPhone, con Google Lens y con papel impreso.
+<table>
+  <tr>
+    <th>Colores</th>
+    <th>Formas</th>
+    <th>Combinado</th>
+  </tr>
+  <tr>
+    <td><img src="ejemplos/colores.png" width="240" alt="QRPLUS por colores: tres QR en ocho colores"></td>
+    <td><img src="ejemplos/formas.png" width="240" alt="QRPLUS por formas: dos QR con centro y marco en cada módulo"></td>
+    <td><img src="ejemplos/combinado.png" width="240" alt="QRPLUS combinado: centro en blanco y negro y marco en color, cuatro QR"></td>
+  </tr>
+  <tr>
+    <td><b>3 QR</b> (hasta 8)<br>Cada capa es una tinta: cian, magenta y amarilla.</td>
+    <td><b>2 QR</b><br>Uno en el centro de cada cuadrado y otro en el marco.</td>
+    <td><b>4 QR</b><br>Centro en blanco y negro y tres capas de color en el marco.</td>
+  </tr>
+  <tr>
+    <td>Un móvil normal no lee ninguna capa.</td>
+    <td>Un móvil normal lee la primera.</td>
+    <td>Un móvil normal lee la primera.</td>
+  </tr>
+  <tr>
+    <td><a href="https://pemasem.github.io/QRPLUS/colores.html">Ver la página</a></td>
+    <td><a href="https://pemasem.github.io/QRPLUS/formas.html">Ver la página</a></td>
+    <td><a href="https://pemasem.github.io/QRPLUS/combinado.html">Ver la página</a></td>
+  </tr>
+</table>
 
-El resto de este README explica el modo de colores. Los otros dos están en sus páginas y en `qrplus/formas.py` y `qrplus/combinado.py`.
+Las tres imágenes llevan como primera capa `https://github.com/pemasem/QRPLUS`. En las de formas y combinado, la cámara de un móvil abre esa dirección (comprobado con ZXing, el motor de lectura de muchas apps de Android). Las demás capas solo las saca el lector de QRPLUS:
 
-**Páginas con la teoría y ejemplos (español e inglés): https://pemasem.github.io/QRPLUS/**
+| Imagen | Capas que lee `qrplus decodificar` |
+|---|---|
+| `ejemplos/colores.png` | `https://github.com/pemasem/QRPLUS` · `Capa 2: hola` · `Capa 3: adios` |
+| `ejemplos/formas.png` | `https://github.com/pemasem/QRPLUS` · `Capa B: solo QRPLUS` |
+| `ejemplos/combinado.png` | `https://github.com/pemasem/QRPLUS` · `Capa B` · `Capa C` · `Capa D` |
 
-![Tres QR en uno](ejemplos/tres_capas.png)
+> **English:** QRPLUS fits several QR codes into one, using colour (up to 8 layers, reliable with 3), shapes (2 layers: a centre square and a frame in each module) or both (4 layers). In the shape and combined modes, any ordinary QR reader reads the first layer. Full bilingual explanation at https://pemasem.github.io/QRPLUS/.
 
-Esta imagen lleva tres QR: `https://github.com/pemasem/QRPLUS`, `Capa 2: hola` y `Capa 3: adiós`.
-
-## Cómo funciona
-
-Cada capa es un QR normal. Todas las capas tienen la misma versión, así que encajan módulo a módulo. El color de cada módulo dice en qué capas ese módulo es negro.
-
-Las capas se reparten entre los canales en orden circular: la capa 1 va al canal R, la 2 al G, la 3 al B, la 4 otra vez al R, y así. Con 3 capas cada canal solo tiene dos niveles y salen 8 colores: blanco, cian, magenta, amarillo, rojo, verde, azul y negro. Es lo mismo que hace una impresora con sus tintas C, M e Y.
-
-El modelo es de tinta: cuantas más capas tiene un módulo en negro, más oscuro sale. Un módulo vacío en todas las capas es blanco y uno lleno en todas es negro. Como los patrones de posición son iguales en todas las capas, salen negros y el lector los encuentra igual que en un QR normal.
-
-Si un canal lleva más de una capa, usa varios niveles de tinta ordenados en código Gray. Así, confundir un tono con el de al lado solo estropea una capa.
-
-Al leer, la imagen se calibra con su propio blanco (el margen) y su propio negro (los patrones de posición). Después se separa en una imagen en blanco y negro por capa y cada una se lee con el lector de QR de OpenCV.
-
-## Por qué 8 como máximo y no 256
-
-Con 256 colores por píxel caben 8 bits, que son 8 QR (2⁸ = 256). Para guardar 256 QR harían falta 2²⁵⁶ colores.
-
-Además, el límite real lo marca la cámara y no el formato. Hay que distinguir muchos tonos con una luz y una tinta que no son perfectas. Este es el resultado del banco de pruebas (`python banco.py`), con fotos simuladas con desenfoque, perspectiva, luz irregular, ruido y JPEG. Cada celda indica en cuántas de 5 pruebas se leyeron todas las capas:
-
-| capas | ruido 0 | ruido 3 | ruido 6 | ruido 10 | ruido 15 |
-|------:|:-------:|:-------:|:-------:|:--------:|:--------:|
-| 1 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 2 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 3 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 4 | 5/5 | 5/5 | 5/5 | 4/5 | 3/5 |
-| 5 | 4/5 | 3/5 | 3/5 | 4/5 | 1/5 |
-| 6 | 2/5 | 2/5 | 2/5 | 4/5 | 1/5 |
-| 7 | 0/5 | 0/5 | 0/5 | 0/5 | 0/5 |
-| 8 | 0/5 | 0/5 | 0/5 | 0/5 | 0/5 |
-
-Con 3 capas es fiable. De 4 a 6 depende de la foto. Con 7 y 8 el lector actual no lee ninguna. Falta medirlo con fotos reales de papel impreso.
-
-## Uso
+## Empezar
 
 ```bash
+git clone https://github.com/pemasem/QRPLUS
+cd QRPLUS
 python -m venv .venv
 .venv/Scripts/pip install -e .[test]     # en Linux/macOS: .venv/bin/pip
+```
 
-qrplus codificar -o tres.png "texto 1" "texto 2" "texto 3"
-qrplus decodificar foto.jpg               # detecta cuántas capas hay
-qrplus decodificar foto.jpg --capas 3 --planos capas/   # guarda cada capa en blanco y negro
+Python 3.10 o superior. Las dependencias son segno (genera los QR), OpenCV, NumPy, Pillow y zxing-cpp (el lector normal).
 
-qrplus codificar --modo formas -o f.png "https://tu-web" "dato extra"
-qrplus codificar --modo combinado -o c.png "https://tu-web" "B" "C" "D"
+## Modo 1: colores
+
+<img src="ejemplos/colores.png" width="200" align="right" alt="QRPLUS por colores">
+
+Cada capa es un QR normal y todas tienen la misma versión, así que encajan módulo a módulo. El color de cada módulo dice en qué capas ese módulo es negro.
+
+El modelo es de tinta, como una impresora. La capa 1 es la tinta cian, la 2 la magenta y la 3 la amarilla. Las tintas se mezclan y salen 8 colores. Un módulo vacío en todas las capas queda blanco y uno lleno en todas queda negro. Por eso los patrones de posición, que son iguales en todas las capas, salen negros y el lector los encuentra.
+
+Con más de 3 capas, un canal lleva varias y usa varios niveles de tinta, ordenados en código Gray para que confundir un tono con el de al lado estropee una sola capa. El máximo es 8: 256 colores son 8 bits (2⁸ = 256). Para 256 QR harían falta 2²⁵⁶ colores.
+
+Al leer, la imagen se calibra con su propio blanco (el margen) y su propio negro (los patrones de posición). Después se separa en una imagen en blanco y negro por capa.
+
+```bash
+qrplus codificar -o colores.png "texto 1" "texto 2" "texto 3"     # de 1 a 8 textos
+qrplus decodificar colores.png                                    # detecta cuántas capas hay
+qrplus decodificar foto.jpg --capas 3 --planos capas/             # guarda cada capa separada
+```
+
+## Modo 2: formas
+
+<img src="ejemplos/formas.png" width="200" align="right" alt="QRPLUS por formas">
+
+Cada módulo se parte en un cuadrado en el centro y un marco alrededor. La capa A va en el centro y la capa B en el marco. Hay 4 formas posibles: vacío, solo el centro, solo el marco o entero. Son 2 bits, así que caben 2 QR.
+
+```
+ vacío      solo A     solo B     A y B
+┌─────┐    ┌─────┐    █████    █████
+│     │    │ ███ │    █   █    █████
+└─────┘    └─────┘    █████    █████
+```
+
+Un lector de QR normal no mira el módulo entero: toma una muestra en su centro. Por eso lee la capa A como un QR corriente y no se entera de que hay marcos. El lector de QRPLUS usa esa lectura para localizar el código, endereza la imagen, mide la tinta del marco de cada módulo y saca la capa B.
+
+Dos detalles curiosos: cada lector puede ver una capa distinta (OpenCV promedia el módulo y, si el centro es pequeño, lee la B). Y partir el cuadrado en mitad izquierda y mitad derecha no sirve, porque el centro cae justo en la raya.
+
+```bash
+qrplus codificar --modo formas -o formas.png "https://tu-web" "dato extra"
+qrplus decodificar --modo formas foto.jpg
+```
+
+## Modo 3: combinado
+
+<img src="ejemplos/combinado.png" width="200" align="right" alt="QRPLUS combinado">
+
+Formas y colores a la vez. El centro de cada módulo lleva la capa A en blanco y negro, la que lee cualquier móvil. El marco lleva las capas B, C y D con las tintas cian, magenta y amarilla. Son 2 × 8 = 16 estados por módulo, 4 bits, 4 QR.
+
+Se podría pintar también el centro en color y llegar a 6 capas, pero entonces ningún lector normal leería nada. Con 4, la primera capa funciona como un QR de siempre (por ejemplo, una dirección web para cualquiera) y las otras tres llevan datos para quien tenga el lector.
+
+Es más fiable que 4 capas solo de color: cada zona lleva como mucho un bit por tinta, así que nunca hay que distinguir tonos intermedios.
+
+```bash
+qrplus codificar --modo combinado -o combinado.png "https://tu-web" "B" "C" "D"
 qrplus decodificar --modo combinado foto.jpg
 ```
 
-Desde Python:
+## Desde Python
 
 ```python
-from qrplus import codificar, decodificar
+from qrplus import (
+    codificar, decodificar,                      # colores
+    codificar_formas, decodificar_formas,        # formas
+    codificar_combinado, decodificar_combinado,  # combinado
+)
 
-imagen = codificar(["uno", "dos", "tres"])   # array RGB uint8
-print(decodificar(imagen).textos)            # ['uno', 'dos', 'tres']
+img = codificar(["uno", "dos", "tres"])                     # array RGB uint8
+print(decodificar(img).textos)                              # ['uno', 'dos', 'tres']
+
+img = codificar_formas(["https://tu-web", "extra"])         # escala de grises
+print(decodificar_formas(img).textos)                       # ['https://tu-web', 'extra']
+
+img = codificar_combinado(["https://tu-web", "B", "C", "D"])
+print(decodificar_combinado(img).textos)                    # ['https://tu-web', 'B', 'C', 'D']
 ```
+
+## Resultados
+
+Banco de pruebas (`python banco.py`) con fotos simuladas: desenfoque, perspectiva leve, luz irregular, ruido y JPEG. Cada celda indica en cuántas de 5 fotos se leyeron **todas** las capas. El ruido es la desviación típica sobre niveles de 0 a 255.
+
+| Modo | Capas | Ruido 0 | Ruido 3 | Ruido 6 | Ruido 10 | Ruido 15 |
+|---|---:|:-:|:-:|:-:|:-:|:-:|
+| Colores | 1 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Colores | 2 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Colores | 3 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Colores | 4 | 5/5 | 5/5 | 5/5 | 4/5 | 3/5 |
+| Colores | 5 | 4/5 | 3/5 | 3/5 | 4/5 | 1/5 |
+| Colores | 6 | 2/5 | 2/5 | 2/5 | 4/5 | 1/5 |
+| Colores | 7 | 0/5 | 0/5 | 0/5 | 0/5 | 0/5 |
+| Colores | 8 | 0/5 | 0/5 | 0/5 | 0/5 | 0/5 |
+| Formas | 2 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Combinado | 4 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+
+En pantalla, los tres modos leen todas sus capas (también colores con 8). En foto, el color empieza a fallar a partir de 4 capas. **Todavía falta probarlo con papel impreso y con móviles reales** (cámara del iPhone, Google Lens).
 
 ## Limitaciones
 
-- La cámara normal del móvil solo ve un QR raro. Hace falta este lector u otro que separe los colores.
-- Las capas no se ven por separado, pero tampoco están cifradas. Cualquiera con el algoritmo las lee.
-- La calibración supone papel blanco y tinta negra en los patrones de posición. Con papel de color o una luz muy dominante empeora.
+- Las capas extra necesitan el lector de QRPLUS. En el modo de colores, un móvil normal no lee nada.
+- Formas y combinado necesitan módulos grandes para que se vea el marco: los ejemplos usan 12 píxeles por módulo.
+- Las capas no están cifradas: cualquiera con el algoritmo las lee.
+- La calibración supone papel blanco. Con papel de color o una luz muy dominante empeora.
 
 ## Ideas pendientes
 
 - Probar con fotos reales impresas en distintas impresoras y con distintos móviles.
 - Un lector web con la cámara del móvil.
-- Una paleta calibrada (medir los colores reales de la impresora) en lugar de niveles uniformes.
+- Paleta calibrada con los colores reales de cada impresora.
 - Corrección de errores entre capas en lugar de capa a capa.
 
 ## Trabajos parecidos
@@ -97,7 +171,22 @@ La idea no es nueva. Cada parte ya está publicada:
 - [HCC2D, 2010](https://annals-csis.org/proceedings/2010/pliks/79.pdf) y [JAB Code](https://github.com/jabcode/jabcode) (ISO/IEC 23634): códigos 2D de color.
 - [ChromaQR](https://github.com/w-henderson/ChromaQR), [qrgb](https://pypi.org/project/qrgb/), [multispecqr](https://pypi.org/project/multispecqr/): librerías de QR por canal.
 
-Lo que prueba QRPLUS es combinarlas: un centro en blanco y negro que lee cualquier móvil y tres capas de color en el marco. No hemos encontrado esta combinación publicada, lo que no quiere decir que no exista.
+- Patentes: [WO2016108221A1](https://patents.google.com/patent/WO2016108221A1/en) (colores y tonos en los módulos que llevan información extra sin dejar de ser un QR legible), [US20120024956A1](https://patents.google.com/patent/US20120024956A1/en) (códigos ocultos en el centro de cada módulo), [US9805296B2](https://patents.google.com/patent/US9805296B2/en) (QR de color multicapa) y [US9111186B2](https://patents.google.com/patent/US9111186B2/en) (una capa por tinta CMY).
+
+El modo combinado (centro en blanco y negro que lee cualquier móvil y un bit por tinta CMY en el marco) es una variante concreta de estas ideas, sobre todo de WO2016108221A1. QRPLUS es un experimento abierto para medir qué funciona, no una invención.
+
+## Estructura
+
+```
+qrplus/core.py        modo de colores
+qrplus/formas.py      modo de formas
+qrplus/combinado.py   modo combinado
+qrplus/__main__.py    línea de órdenes (qrplus codificar / decodificar)
+tests/                tests (pytest)
+banco.py              banco de pruebas con fotos simuladas
+docs/                 web (GitHub Pages); imágenes con docs/generar_imagenes.py
+ejemplos/             las tres imágenes de este README
+```
 
 ## Tests
 
